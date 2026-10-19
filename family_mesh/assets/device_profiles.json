@@ -1,0 +1,48 @@
+{
+  "profiles": [
+    {
+      "model": "Nokia 3310 (3G/2017)",
+      "type": "feature_phone",
+      "vcard_version": "2.1",
+      "vcard_crlf": true,
+      "charset": "ISO-8859-1",
+      "obex_supported": true,
+      "at_commands_supported": true,
+      "j2me_supported": true,
+      "max_sms_chars": 160
+    },
+    {
+      "model": "Nokia 8110 4G",
+      "type": "kaios",
+      "vcard_version": "3.0",
+      "vcard_crlf": true,
+      "charset": "UTF-8",
+      "obex_supported": true,
+      "at_commands_supported": false,
+      "web_browser": true,
+      "max_sms_chars": 160
+    },
+    {
+      "model": "Nokia 105 / 106",
+      "type": "basic_s30_plus",
+      "vcard_version": "2.1",
+      "vcard_crlf": true,
+      "charset": "GSM-7",
+      "obex_supported": false,
+      "at_commands_supported": false,
+      "sms_only": true,
+      "max_sms_chars": 160
+    },
+    {
+      "model": "Generic Nokia S40",
+      "type": "j2me_s40",
+      "vcard_version": "2.1",
+      "vcard_crlf": true,
+      "charset": "ISO-8859-1",
+      "obex_supported": true,
+      "at_commands_supported": true,
+      "j2me_supported": true,
+      "max_sms_chars": 160
+    }
+  ]
+}
