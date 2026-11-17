@@ -4,12 +4,16 @@
 > Se simplifica todo alrededor de un único Home Hub y se automatiza la puesta en marcha.
 > La versión anterior del plan está en el historial de git (commit `5b048e9`).
 
+> **Cómo se presenta:** *FamilyMesh, la forma fácil de que tus hijos hablen con su familia, sin darles un smartphone.*
+> FamilyMesh busca, comprueba, instala y configura **él solo** todo lo que puede. Al adulto solo le quedan gestos físicos (enchufar, meter SIM, restablecer, escanear).
+
 ## 0. INSTRUCCIONES PARA EL AGENTE DE IA DEL IDE
 El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 1. **Autonomía total:** ejecuta comandos, crea archivos, configura permisos y escribe código completo (sin `// TODO`).
 2. **Fase por fase:** al terminar cada paso ejecuta `flutter analyze` y `flutter test`; no pases de fase sin que todo esté en verde.
 3. **Interfaz en español.**
-4. **Principio rector:** si una familia tiene que entender algo técnico para que funcione, es un fallo de diseño. Lo que pueda comprobarse solo, se comprueba solo.
+4. **Principio rector:** si una familia tiene que entender algo técnico para que funcione, es un fallo de diseño. Lo que pueda comprobarse, instalarse o configurarse solo, se hace solo.
+5. **Lenguaje:** respeta el glosario de la sección 1.1. Ninguna palabra técnica llega a la interfaz.
 
 ---
 
@@ -20,6 +24,21 @@ El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 3. **La familia nunca ve nada técnico.** Firebase, claves de Apple y el relé los configura el **publicador** (nosotros) una sola vez. Cada hogar solo instala, escanea un QR y responde "OK".
 4. **Gastar pocos SMS.** Cada SMS puede costar dinero y Android limita los envíos automáticos: el sistema agrupa, presupuesta y prioriza.
 5. **Autorreparación.** El Hub vigila su propia salud y avisa a los padres antes de que algo falle.
+6. **FamilyMesh lo hace todo solo.** Detecta, comprueba, instala, configura, actualiza y diagnostica sin intervención. Lo único que queda para los adultos son los gestos físicos de la sección 3.2.
+
+### 1.1 Glosario de la interfaz (palabras prohibidas y su sustituto)
+En este documento se usan los nombres técnicos; **en la interfaz, la web y la ayuda se usan solo los de la derecha.**
+
+| Nombre técnico (prohibido en la interfaz) | En la interfaz |
+|---|---|
+| Hub, Home Hub, servidor | **La Base**: *"el móvil que se queda en casa y hace de cartero de la familia"* |
+| FamilyMesh Kids, kiosco, Device Owner, aprovisionamiento | **El móvil de Ana** / *"móvil protegido para niños"* |
+| Relé, servidor del publicador | (no se menciona; si hace falta: *"conexión fuera de casa"*) |
+| QR de aprovisionamiento, clave familiar | *"el código de tu familia"* |
+| 4G, VoLTE, IMS, SIM de datos | *"un móvil moderno"* / *"este móvil es demasiado antiguo"* · *"una tarjeta con SMS ilimitados"* |
+| Lista de compatibles, IMEI, TAC | *"comprobando que este móvil sirve…"* |
+| Sincronización, protocolo, versión de protocolo | *"actualiza La Base"* / *"actualiza la app"* |
+| Lista blanca | *"personas que pueden hablar con Ana"* |
 
 ---
 
@@ -41,10 +60,10 @@ El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 | App | Identificador | Dónde se instala | Distribución |
 |---|---|---|---|
 | **FamilyMesh** | iOS `com.familymesh.app` · Android `com.familymesh.app` (confirmado) | Móviles de los padres | App Store y Google Play. **Sin permisos de SMS** |
-| **FamilyMesh Kids** | Android `com.familymesh.kids` | Android (viejo) de un hijo, convertido en **móvil capado** | Se instala sola al configurar el móvil de fábrica con un QR (sección 3.1). APK servido desde el servidor del publicador, firmado por el desarrollador verificado. **No pasa por Google Play** |
-| **FamilyMesh Hub** | Android `com.familymesh.hub` | El móvil viejo con SIM | **Google Play** como **app de SMS predeterminada** (caso permitido por la política de permisos SMS). Plan B: APK firmado por el desarrollador verificado |
+| **FamilyMesh Kids** | Android `com.familymesh.kids` | Android (viejo) de un hijo, convertido en **móvil capado** | Se instala sola al configurar el móvil de fábrica con un QR (sección 3.3). APK servido desde el servidor del publicador, firmado por el desarrollador verificado. **No pasa por Google Play** |
+| **FamilyMesh Hub** ("La Base") | Android `com.familymesh.hub` | El móvil viejo con SIM | **Principal:** se instala sola con el **QR de fábrica**, igual que Kids, y queda como **dueña del dispositivo** (APK servido desde el servidor del publicador). **Alternativa** para quien no quiera borrar el móvil: Google Play como app de SMS predeterminada, con la lista de ajustes manual. Ambas vías firmadas con **la misma clave** (en Play se elige "usar mi propia clave de firma") |
 
-**Requisitos del Hub:** móvil o tablet **Android 8 o superior, 4G, con SIM que admita SMS** (no basta una SIM solo de datos). Un aparato solo 2G/3G no sirve: esas redes se están apagando en España (3G ya apagado en Vodafone y casi en Movistar; 2G entre 2026 y 2030 según operador). El asistente lo comprueba nada más abrirse (función de mensajería del sistema + SIM activa) y, si no se cumple, lo dice claramente antes de seguir. **iPhone e iPad no pueden ser Hub**: iOS no permite a las apps enviar SMS sin que una persona pulse "Enviar", ni leer los SMS entrantes, y suspende las apps en segundo plano. Sí funcionan como dispositivos de los padres. Para familias sin Android, se recomendará en la web un Android reacondicionado barato.
+**Requisitos del Hub:** móvil o tablet **Android 8 o superior, 4G, con SIM que admita SMS** (no basta una SIM solo de datos). Un aparato solo 2G/3G no sirve: esas redes se están apagando en España (3G ya apagado en Vodafone y casi en Movistar; 2G entre 2026 y 2030 según operador). La Base lo comprueba en su primer arranque (función de mensajería del sistema + SIM activa + 4G) y, si no se cumple, lo dice claramente y se libera sola (vuelve a estado de fábrica). **iPhone e iPad no pueden ser Hub**: iOS no permite a las apps enviar SMS sin que una persona pulse "Enviar", ni leer los SMS entrantes, y suspende las apps en segundo plano. Sí funcionan como dispositivos de los padres. Para familias sin Android, se recomendará en la web un Android reacondicionado barato.
 
 ### 2.2 Roles (solo tres, sin asignación manual)
 - **Hub:** lo decide la app que se instala (FamilyMesh Hub), unida a la familia escaneando el QR de la app de un adulto.
@@ -67,12 +86,12 @@ El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 - **Si el relé cae:** en casa todo sigue funcionando y los SOS siguen saliendo por SMS.
 - **La familia son personas, no una casa.** Con hijos que viven en dos casas, el Hub está en una y la otra funciona a través del relé como "fuera de casa". Desde la app de un adulto se pueden **añadir más redes Wi-Fi** al Android capado del hijo.
 
-### 2.6 Versiones del protocolo
+### 2.5 Versiones del protocolo
 - Cada trama lleva **número de versión del protocolo**. El Hub admite como mínimo la versión actual y la anterior.
 - Si un cambio rompe la compatibilidad, el panel lo dice claramente ("Actualiza el Hub" / "Actualiza la app") en lugar de fallar en silencio.
 - Las tres apps y el relé comparten el mismo código de protocolo (`shared/`), con tests de compatibilidad entre versiones.
 
-### 2.5 Avisos push
+### 2.6 Avisos push
 - El relé envía avisos **sin contenido** ("Nuevo mensaje de la familia"). El contenido se descarga cifrado al abrir la app.
 - **iPhone:** APNs directo desde el relé con la clave `.p8` del publicador (no hace falta Firebase).
 - **Android:** Firebase Cloud Messaging (gratis), con una credencial de servicio en el relé.
@@ -111,26 +130,35 @@ Una tarjeta por aparato con su estado en tiempo real; se puede dejar a medias y 
 
 **El Hub va siempre primero** (la app explica que sin él no hay SMS ni hijos). Después del alta, el panel muestra el estado del Hub, los SMS del mes y permite añadir, quitar o liberar aparatos.
 
-### Paso A · Configurar el Hub
-1. La app muestra un QR que, leído con la cámara del Android viejo, abre **FamilyMesh Hub en Google Play** (o la descarga directa del APK si ese móvil no tiene cuenta de Google).
-2. Hub se abre pidiendo *"Escanea el código de la app de tu familia"*; el padre le muestra el QR con la clave familiar (alternativa: código de 8 letras si la cámara no funciona).
-3. **Comprobación de idoneidad inmediata:** Android 8+, función de SMS y SIM activa. Si no sirve, se dice aquí y la app propone alternativas.
-4. Lista de ajustes con casillas (app de SMS predeterminada, batería según la marca, conexión con el relé). **El padre ve el progreso en su propio móvil.**
-5. Verificación final: la app del padre abre el SMS con un código ya escrito hacia el número del Hub; al llegar, el Hub aprende el número del padre y queda probado el SMS en los dos sentidos.
+### Paso A · Configurar La Base (el Hub)
+**Vía principal: QR de fábrica, mismo gesto que el móvil del niño.**
+1. Guía ilustrada: meter la SIM, enchufar, restablecer de fábrica (instrucciones según la marca) y tocar 6 veces la pantalla de bienvenida.
+2. La app del adulto muestra el código de la familia; el móvil viejo lo escanea. Ese código incluye la descarga de La Base, la clave familiar y el Wi-Fi de casa (ver paso D.1).
+3. Android descarga La Base y la deja como **dueña del dispositivo**. A partir de ahí **La Base se configura sola, sin casillas ni ajustes manuales:**
+   - se concede los permisos de SMS y se hace **app de SMS predeterminada** (`DevicePolicyManager.setDefaultSmsApplication`);
+   - pantalla encendida mientras esté enchufada, hora automática, actualizaciones del sistema controladas y actualizaciones propias silenciosas;
+   - impide que se desinstale o se restablezca por accidente;
+   - como dueña del dispositivo, Android le aplica menos restricciones de batería en segundo plano (verificar por marca en la Fase 1).
+4. **Comprobación de idoneidad** en el primer arranque (sección 3.1). Si no sirve, se libera sola y la app del adulto explica qué comprar.
+5. **El adulto ve el progreso en su propio móvil:** *descargando → configurando → comprobando la tarjeta → La Base lista ✓*.
+6. **Verificación final:** la app del adulto abre el SMS con un código ya escrito hacia el número de La Base; al llegar, La Base aprende el número del adulto y queda probado el SMS en los dos sentidos. El número de La Base nunca lo teclea nadie: lo descubre esta prueba.
+
+**Vía alternativa (sin restablecer el móvil):** instalar desde Google Play y seguir una lista de ajustes por marca con enlaces directos a cada pantalla, comprobando automáticamente lo que se pueda. Menos fiable; la app recomienda la vía principal.
 
 ### Paso B · Otro adulto
 "Invitar" comparte un enlace (WhatsApp, SMS...). El otro adulto instala la app, abre el enlace y entra directamente (la invitación lleva un código de un solo uso). Su número se verifica igual que en el paso A.5.
 
 ### Paso C · Hijo con Nokia
 1. Guía ilustrada de lo físico: meter la SIM, cargar, encender.
-2. El padre introduce el número (o lo elige de sus contactos).
+2. **Identificación automática del modelo:** *"Marca \*#06# en el Nokia y apunta la cámara"*. La app lee el IMEI con reconocimiento de texto en el propio móvil (sin conexión; ML Kit en Android, Vision en iOS) y comprueba sus 8 primeros dígitos (TAC, que identifican el modelo exacto) contra la lista de compatibles. El adulto no elige modelo ni necesita saber qué tiene. El IMEI no se guarda: solo se usa el TAC.
+3. El padre introduce el número (o lo elige de sus contactos).
 3. El Hub envía: *"Hola Lucas, guarda este número como FAMILIA y responde OK"*. La tarjeta pasa de *esperando OK* a ✓ al recibir la respuesta, y el Hub le envía sus atajos de grupo y el comando `AYUDA`.
 
 ### Paso C2 · Familiar por SMS
 Igual que el paso C: número, SMS de bienvenida y "OK". Por defecto solo entra en el grupo "Familia".
 
 ### Paso D · Hijo con Android
-1. La app pide **una vez** el nombre y la contraseña del Wi-Fi de casa (ni iOS ni Android permiten leerlos) y genera el QR de aprovisionamiento (sección 3.1).
+1. **Wi-Fi sin teclear** (se hace una sola vez y sirve también para La Base): *"Haz una foto a la pegatina de tu router"*. La app lee el QR del Wi-Fi de la pegatina (formato `WIFI:S:...;P:...;`) o, si solo trae texto, la red y la contraseña impresas. Teclearla a mano es el último recurso (ni iOS ni Android permiten a una app leer la contraseña guardada). Con eso genera el código de aprovisionamiento (sección 3.3).
 2. Guía ilustrada: restablecer de fábrica (instrucciones según la marca), tocar 6 veces la bienvenida, escanear.
 3. La tarjeta muestra el avance en directo: *descargando → instalando → bloqueando → Ana conectada ✓*. Si la marca o la versión no lo admiten, se indica en ese momento.
 
@@ -140,24 +168,34 @@ Al dar de alta la familia se crean solos el grupo **"Familia"** y un chat direct
 ### Restaurar el Hub
 En el panel, *Hub → Sustituir*: se repite el paso A con otro Android y la familia completa se copia desde el móvil del padre.
 
-### 3.0 Validación de aparatos: la app rechaza lo que no cumple
+### 3.1 Validación de aparatos: la app rechaza lo que no cumple
 **Regla:** un aparato que no cumple los requisitos **no se da de alta**. Se rechaza en el momento de configurarlo, con el motivo en lenguaje claro y qué hacer (qué comprar o qué cambiar). Su tarjeta en el panel queda como *"No apto"*.
 
 | Aparato | Cómo se comprueba | Motivos de rechazo |
 |---|---|---|
-| **Hub** | La app se ejecuta en él: versión de Android, función de SMS del sistema, SIM activa, registro en red 4G. **Prueba real:** el SMS de verificación del padre (ida y vuelta) debe funcionar con el Hub conectado en 4G | Android < 8 · sin función de SMS · sin SIM · sin 4G · falla la prueba de SMS |
+| **Hub (La Base)** | Primer arranque tras el QR de fábrica (o al abrir la app, en la vía de Google Play): versión de Android, función de SMS del sistema, SIM activa, registro en red 4G. **Prueba real:** el SMS de verificación del padre (ida y vuelta) debe funcionar con el Hub conectado en 4G | Android < 8 · sin función de SMS · sin SIM · sin 4G · falla la prueba de SMS |
 | **Android del hijo (Kids)** | Comprobación en el primer arranque tras el QR de fábrica (el método QR ya exige Android 7+) | Sin 4G · sin SIM · marca en la lista de incompatibles. Si no cumple, **Kids libera el móvil sola** (lo devuelve a estado de fábrica) y la app del padre explica el motivo |
-| **Nokia del hijo** | No ejecuta software: el padre **elige el modelo** en la app, de la lista de compatibles (4G con VoLTE verificado en operadores españoles). El "OK" del niño confirma que el SMS funciona | Modelo fuera de la lista. Salidas: ver modelos recomendados o **"Pedir que se revise mi modelo"** (llega al publicador) |
+| **Nokia del hijo** | No ejecuta software: la app **lee el IMEI con la cámara** (`*#06#`) y compara su TAC con la lista de compatibles (4G con VoLTE verificado en operadores españoles). El "OK" del niño confirma que el SMS funciona | TAC fuera de la lista. Salidas: ver modelos recomendados o **"Pedir que se revise este móvil"** (llega al publicador con el TAC) |
 | **Móviles de los adultos** | Las tiendas impiden instalar en sistemas no soportados (iOS 15+, Android según `minSdk`) | Automático |
 | **Familiar por SMS** | Solo el "OK" | No responde |
 
 **Cómo se construye la lista de Nokia compatibles:** no existe una lista pública de modelos con VoLTE por operador. Se cruzan (1) las fichas técnicas de HMD (y de otras marcas de móviles básicos), (2) las páginas de "terminales compatibles con VoLTE" de Movistar, Vodafone, Orange y sus marcas, y (3) pruebas propias (Fase 1) y peticiones de revisión de las familias. **Se revisa cada vez que HMD lanza o retira modelos** (en 2026 lanzó cuatro Nokia 4G con Series 30+ y retiró varios, entre ellos el 3210 de 2024).
 
+**La lista se guarda por TAC** (los 8 primeros dígitos del IMEI de cada modelo), que se recogen en las pruebas propias y en las peticiones de revisión.
+
 **Listas de compatibilidad remotas:** los modelos de Nokia aceptados y las marcas/modelos de Android incompatibles con el QR de fábrica se sirven desde el relé. El publicador las amplía o corrige **sin publicar versión nueva** de las apps. Las apps guardan la última copia para funcionar sin conexión.
 
 **Después del alta**, si un aparato deja de cumplir (se quita la SIM, se pierde el 4G), no se expulsa: lo detecta la vigilancia de salud (sección 5) y avisa a los padres.
 
-### 3.1 FamilyMesh Kids: el Android capado (punto fuerte del producto)
+### 3.2 Lo único que hace la familia (todo lo demás lo hace FamilyMesh)
+Se muestra tal cual en la web y al empezar el alta:
+1. Conseguir los aparatos y las tarjetas que indica la app.
+2. Meter las tarjetas SIM, cargar y enchufar.
+3. Restablecer de fábrica La Base y el móvil del niño, tocar 6 veces y escanear el código.
+4. Hacer una foto a la pegatina del router.
+5. En el Nokia: marcar `*#06#` para la foto, y que el niño responda "OK" y guarde el contacto "FAMILIA".
+
+### 3.3 FamilyMesh Kids: el Android capado (punto fuerte del producto)
 **Instalación sin ordenador** con el método de Android para móviles de empresa (aprovisionamiento por QR, Android 7 o superior):
 1. En la app del padre (paso D): la app genera un **QR de aprovisionamiento** con: dirección de descarga del APK de Kids, huella de su firma, Wi-Fi de casa y un **código de invitación de un solo uso** de la familia.
 2. El padre restablece de fábrica el Android y **toca 6 veces** la pantalla de bienvenida: se abre el lector de QR del sistema.
@@ -216,15 +254,15 @@ Se hace **una sola vez** y la guía `tools/publisher/setup.sh` (`--check` solo c
 |---|---|---|
 | Cuenta Apple Developer | Ya disponible (equipo `NFSYTLKB57`) | — |
 | Cuenta Google Play Console | Ya disponible. Cubre también la verificación de desarrollador que Google exigirá en 2027 a los APKs instalados fuera de la tienda | — |
-| Ficha de FamilyMesh Hub en Play | Play Console → crear app `com.familymesh.hub` → declarar permisos SMS como **app de SMS predeterminada** | Hub publicable en Play |
+| Ficha de La Base en Play (vía alternativa) | Play Console → crear app `com.familymesh.hub` con la clave propia → declarar permisos SMS como **app de SMS predeterminada** | Vía sin restablecer |
 | App ID con Push Notifications | developer.apple.com → Identifiers → `com.familymesh.app` con *Push Notifications* | Bundle ID registrado |
 | Clave APNs | developer.apple.com → Keys → nueva clave con *APNs* → descargar `.p8` (solo se puede una vez) | `secrets/apns/AuthKey_<KEYID>.p8` + Key ID |
 | Proyecto Firebase | `firebase projects:create` (automático) | Proyecto para FCM |
 | App Android en Firebase | `firebase apps:create` + `firebase apps:sdkconfig` (automático) | `secrets/google-services.json` |
 | Credencial de servicio FCM | Consola Firebase → Configuración → Cuentas de servicio → Generar clave | `secrets/fcm-service-account.json` |
 | Relé | Servidor pequeño de pago (~5 €/mes) con HTTPS. No usar un servidor doméstico: si cae, se quedan sin avisos todas las familias | `secrets/relay.env` |
-| Clave de firma de FamilyMesh Kids | Keystore propio (no Play App Signing: el APK se sirve desde nuestro servidor). Su huella SHA-256 va en el QR de aprovisionamiento. **Si se pierde, los móviles ya capados no pueden actualizarse** | `secrets/kids-release.jks` + copia de seguridad fuera del ordenador |
-| Descarga de Kids | El relé (o el mismo servidor) sirve el APK firmado por HTTPS y su versión actual para las actualizaciones silenciosas | URL estable del APK |
+| Claves de firma de Kids y de La Base | Keystores propios (los APK se sirven desde nuestro servidor; en Play, La Base usa la misma clave eligiendo "usar mi propia clave de firma"). Su huella SHA-256 va en el código de aprovisionamiento. **Si se pierden, los móviles ya configurados no pueden actualizarse** | `secrets/kids-release.jks`, `secrets/hub-release.jks` + copia de seguridad fuera del ordenador |
+| Descarga de Kids y La Base | El relé (o el mismo servidor) sirve los APK firmados por HTTPS y su versión actual para las actualizaciones silenciosas | URLs estables de los APK |
 | App Android de Kids en Firebase | Igual que la app de padres, para que Kids reciba avisos | Avisos en Kids |
 
 Costes recurrentes del publicador: Apple 99 €/año + relé ~5 €/mes. FCM es gratis; la cuenta de Google Play ya está pagada.
@@ -289,6 +327,8 @@ Con un Android con SIM (Hub), un móvil de padre, un Nokia y **2-3 Android viejo
 - ¿Sobrevive el servicio 24 h con pantalla apagada en esa marca?
 - ¿Se puede detectar de forma fiable el registro en 4G desde la app (Hub y Kids)? Primeros modelos de Nokia 4G con VoLTE para la lista de compatibles.
 - ¿Llega bien el formato `[Casa] Mama: ...` y el Nokia responde al contexto correcto?
+- **La Base como dueña del dispositivo:** ¿funciona `setDefaultSmsApplication` y la concesión silenciosa de permisos de SMS? ¿Aguanta 24 h con pantalla apagada sin que la marca la mate?
+- **Lectura de IMEI y pegatina del router:** ¿lee bien la cámara el `*#06#` de 2-3 Nokia y las pegatinas de 2-3 routers de operadores españoles?
 - **Kids:** ¿funciona el QR de fábrica (6 toques) en cada marca? ¿Qué restricciones de Device Owner respeta cada fabricante? ¿Se puede llamar, recibir llamadas filtradas y cambiar a SMS sin datos?
 
 Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
@@ -297,8 +337,10 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 - Flavors `hub`, `family` y `kids` con manifiestos separados (SMS en Hub y Kids; Device Owner solo en Kids).
 - Hub como app de SMS predeterminada (receptor `SMS_DELIVER`, servicio de respuesta rápida y actividad de redacción mínimas).
 - **App de los padres como punto de entrada:** crear/unirse a familia, cálculo de aparatos y líneas necesarios, panel "Tu familia" con estado en tiempo real y pasos A-D (sección 3).
-- Asistente del Hub con casillas por marca de móvil y comprobación de idoneidad.
-- Validación de aparatos (sección 3.0) y listas de compatibilidad remotas.
+- La Base por QR de fábrica como dueña del dispositivo y autoconfiguración completa; vía alternativa por Google Play con lista de ajustes por marca.
+- Identificación del Nokia por IMEI con la cámara (TAC) y Wi-Fi desde la pegatina del router.
+- Glosario de la sección 1.1 aplicado a toda la interfaz (test que falle si aparece una palabra prohibida en los textos de la app).
+- Validación de aparatos (sección 3.1) y listas de compatibilidad remotas.
 - Alta del padre con verificación por SMS. Alta del Nokia por SMS de bienvenida + "OK".
 - **FamilyMesh Kids:** QR de aprovisionamiento desde la app del padre, alta con código de invitación, launcher fijo, restricciones de Device Owner, lista blanca de llamadas y mensajes, cambio automático a SMS, "¿Dónde está?", horario de colegio, batería en el panel, varias redes Wi-Fi, liberar móvil.
 - Familiar por SMS (abuelos). Versión de protocolo en todas las tramas.
@@ -343,3 +385,13 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 **Lo que nos diferencia:** une a toda la familia (smartphones, Nokia, Android capado y abuelos sin app) en un solo chat, es gratis y reutiliza aparatos que la familia ya tiene.
 
 **Lo que no merece la pena copiar en el MVP:** seguimiento continuo, zonas seguras, control de tiempo de pantalla por app y filtros de contenido con IA (los Android capados ya no tienen navegador ni apps). Se reevaluará tras el piloto según lo que pidan las familias.
+
+---
+
+## 11. IDEAS PARA DESPUÉS DEL MVP
+
+### 11.1 Grupos curados para niños con Android
+Los niños con FamilyMesh Kids podrían entrar en **grupos de chat concretos aprobados por sus padres** (por ejemplo, el de amigos del cole o el del equipo de fútbol).
+- **Implicación de arquitectura:** si el grupo incluye niños de **otras familias**, varias Bases tendrían que hablar entre sí (federación entre familias), algo que el diseño actual no contempla: hoy cada familia es un sistema cerrado con su propia clave.
+- **Preguntas a resolver antes de diseñarlo:** quién crea y modera el grupo, cómo aprueban los padres de cada niño su entrada, si pueden entrar niños con Nokia (por SMS) y quién paga los SMS de un grupo entre familias.
+- **Cuidado:** que no se convierta en una red social abierta; la aprobación de los padres de cada miembro es imprescindible.
