@@ -44,12 +44,15 @@ El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 | **FamilyMesh Kids** | Android `com.familymesh.kids` | Android (viejo) de un hijo, convertido en **móvil capado** | Se instala sola al configurar el móvil de fábrica con un QR (sección 3.1). APK servido desde el servidor del publicador, firmado por el desarrollador verificado. **No pasa por Google Play** |
 | **FamilyMesh Hub** | Android `com.familymesh.hub` | El móvil viejo con SIM | **Google Play** como **app de SMS predeterminada** (caso permitido por la política de permisos SMS). Plan B: APK firmado por el desarrollador verificado |
 
-**Requisitos del Hub:** móvil o tablet **Android 8 o superior con SIM que admita SMS** (no basta una SIM solo de datos). El asistente lo comprueba nada más abrirse (función de mensajería del sistema + SIM activa) y, si no se cumple, lo dice claramente antes de seguir. **iPhone e iPad no pueden ser Hub**: iOS no permite a las apps enviar SMS sin que una persona pulse "Enviar", ni leer los SMS entrantes, y suspende las apps en segundo plano. Sí funcionan como dispositivos de los padres. Para familias sin Android, se recomendará en la web un Android reacondicionado barato.
+**Requisitos del Hub:** móvil o tablet **Android 8 o superior, 4G, con SIM que admita SMS** (no basta una SIM solo de datos). Un aparato solo 2G/3G no sirve: esas redes se están apagando en España (3G ya apagado en Vodafone y casi en Movistar; 2G entre 2026 y 2030 según operador). El asistente lo comprueba nada más abrirse (función de mensajería del sistema + SIM activa) y, si no se cumple, lo dice claramente antes de seguir. **iPhone e iPad no pueden ser Hub**: iOS no permite a las apps enviar SMS sin que una persona pulse "Enviar", ni leer los SMS entrantes, y suspende las apps en segundo plano. Sí funcionan como dispositivos de los padres. Para familias sin Android, se recomendará en la web un Android reacondicionado barato.
 
 ### 2.2 Roles (solo tres, sin asignación manual)
 - **Hub:** lo decide la app que se instala (FamilyMesh Hub), unida a la familia escaneando el QR de la app de un adulto.
 - **Adulto:** quien crea la familia en la app FamilyMesh, o quien entra con una invitación de otro adulto.
 - **Hijo:** con Nokia (se da de alta por SMS) o con Android capado (FamilyMesh Kids, instalado con el QR de fábrica). **Los dos tipos son parte del producto desde la primera versión.**
+- **Familiar por SMS** (abuelos, tíos...): cualquier móvil, sin app. Funciona igual que un Nokia: se da de alta con su número y responde "OK". Si tiene smartphone y quiere, puede usar la app como un adulto más (con permisos de solo chat, sin administrar la familia).
+
+**Alcance de la lista blanca:** solo puede aplicarse en el **Android capado** (Kids filtra llamadas y mensajes). Un Nokia es un móvil normal: cualquiera puede llamarle o mandarle un SMS directamente sin pasar por el Hub. La app no debe prometer control sobre el Nokia.
 
 ### 2.3 Datos
 - El Hub asigna a cada mensaje un **número de secuencia**: es el orden oficial y el cursor de sincronización.
@@ -62,6 +65,12 @@ El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 - **Fuera de casa:** a través del relé. El Hub mantiene una conexión de salida permanente con él, así que no hay que tocar el router.
 - **Todas las tramas van cifradas de extremo a extremo** (AES-256-GCM con la clave familiar del QR). El relé no puede leerlas ni falsificarlas: solo ve qué dispositivo de qué familia habla y cuándo.
 - **Si el relé cae:** en casa todo sigue funcionando y los SOS siguen saliendo por SMS.
+- **La familia son personas, no una casa.** Con hijos que viven en dos casas, el Hub está en una y la otra funciona a través del relé como "fuera de casa". Desde la app de un adulto se pueden **añadir más redes Wi-Fi** al Android capado del hijo.
+
+### 2.6 Versiones del protocolo
+- Cada trama lleva **número de versión del protocolo**. El Hub admite como mínimo la versión actual y la anterior.
+- Si un cambio rompe la compatibilidad, el panel lo dice claramente ("Actualiza el Hub" / "Actualiza la app") en lugar de fallar en silencio.
+- Las tres apps y el relé comparten el mismo código de protocolo (`shared/`), con tests de compatibilidad entre versiones.
 
 ### 2.5 Avisos push
 - El relé envía avisos **sin contenido** ("Nuevo mensaje de la familia"). El contenido se descarga cifrado al abrir la app.
@@ -84,10 +93,13 @@ Se indican los otros adultos y cada hijo con su aparato (**Nokia** o **Android**
 
 | Si la familia tiene… | Aparato | Línea SIM |
 |---|---|---|
-| Siempre | 1 **Hub**: móvil o tablet Android 8+ que admita SMS | **SMS ilimitados** (datos no necesarios) |
-| Hijo con Nokia | Cualquier móvil básico que envíe SMS | Llamadas + SMS |
-| Hijo con Android | Android 7+ que se pueda restablecer de fábrica | Llamadas + SMS; datos opcionales (sin datos, fuera de casa usa SMS) |
+| Siempre | 1 **Hub**: móvil o tablet Android 8+, **4G**, que admita SMS | **SMS ilimitados** (datos no necesarios) |
+| Hijo con Nokia | Móvil básico **4G con VoLTE** compatible con su operador (sin VoLTE, al apagarse el 2G se queda sin llamadas ni SMS) | Llamadas + SMS |
+| Hijo con Android | Android 7+, **4G**, que se pueda restablecer de fábrica | Llamadas + SMS; datos opcionales (sin datos, fuera de casa usa SMS) |
+| Familiar por SMS | El móvil que ya tenga | La que ya tiene |
 | Cada adulto | Su móvil (iPhone o Android) | La que ya tiene |
+
+**Por qué no se usan apps en el Nokia:** los Nokia actuales (Series 30+) no admiten apps; los que sí (Series 40 con Java J2ME, anteriores a 2014) son solo 2G/3G y dejarán de funcionar con el apagado de esas redes, y sus apps sin firmar piden permiso en cada envío. El SMS es lo único que funciona en cualquier Nokia y lo seguirá haciendo.
 
 Para lo que falte, la app explica qué comprar y por qué (Android reacondicionado, tarifa con SMS ilimitados).
 
@@ -112,6 +124,9 @@ Una tarjeta por aparato con su estado en tiempo real; se puede dejar a medias y 
 2. El padre introduce el número (o lo elige de sus contactos).
 3. El Hub envía: *"Hola Lucas, guarda este número como FAMILIA y responde OK"*. La tarjeta pasa de *esperando OK* a ✓ al recibir la respuesta, y el Hub le envía sus atajos de grupo y el comando `AYUDA`.
 
+### Paso C2 · Familiar por SMS
+Igual que el paso C: número, SMS de bienvenida y "OK". Por defecto solo entra en el grupo "Familia".
+
 ### Paso D · Hijo con Android
 1. La app pide **una vez** el nombre y la contraseña del Wi-Fi de casa (ni iOS ni Android permiten leerlos) y genera el QR de aprovisionamiento (sección 3.1).
 2. Guía ilustrada: restablecer de fábrica (instrucciones según la marca), tocar 6 veces la bienvenida, escanear.
@@ -133,8 +148,12 @@ En el panel, *Hub → Sustituir*: se repite el paso A con otro Android y la fami
 
 **Funciones:**
 - Chat por Wi-Fi o datos (Hub en casa, relé fuera). **Sin datos, cambia solo a SMS** dirigidos al Hub (Kids puede concederse a sí misma el permiso de SMS al ser dueña del dispositivo).
-- Llamadas solo a contactos de la lista blanca; las entrantes de números desconocidos se rechazan.
 - SOS con ubicación (Kids puede activarse a sí misma el permiso de ubicación).
+- **"¿Dónde está?" a petición:** un adulto pulsa y recibe la ubicación actual. Sin seguimiento continuo (menos invasivo y sin gastar batería).
+- **Horario de colegio:** en las horas que elijan los padres, solo llamadas a los padres y SOS.
+- **Batería en el panel** de los padres, con aviso cuando baja del 15 %.
+- **Varias redes Wi-Fi** (por ejemplo, la casa de cada padre), añadidas desde la app de un adulto.
+- **Lista blanca real:** llamadas y mensajes solo con contactos aprobados; lo demás se rechaza.
 - Cámara local; enviar fotos al chat queda para después del MVP (los adjuntos aún no se sincronizan).
 - **Actualizaciones silenciosas:** como dueña del dispositivo, Kids se actualiza sola desde el servidor del publicador.
 - **Liberar el móvil** (cuando el niño crezca): desde la app del padre, con confirmación; Kids borra el móvil y lo deja de fábrica.
@@ -162,6 +181,12 @@ En el panel, *Hub → Sustituir*: se repite el paso A con otro Android y la fami
 - **Informe al abrir la app de padres:** "Hub OK · última señal hace 1 min · 42 SMS este mes".
 - **Actualizaciones:** el Hub comprueba si hay versión nueva y la ofrece con un toque.
 - **Arranque tras reinicio o apagón** (ya implementado: `BootReceiver` + servicio `specialUse` + motor Flutter compartido).
+
+### 5.1 Soporte sin equipo de soporte
+El proyecto es gratuito y lo mantiene una sola persona: la app tiene que resolver la mayoría de problemas sola.
+- **Botón "Algo no funciona"** en el panel: diagnóstico automático de Hub, relé y aparatos, con la explicación y la solución en lenguaje claro ("El Hub no tiene señal: acércalo a una ventana").
+- **"Enviar informe"** solo si el diagnóstico no lo resuelve: datos técnicos y registros **sin el contenido de los mensajes**, que llegan al publicador.
+- **Página de ayuda** con las dudas más frecuentes, enlazada desde cada paso del alta.
 
 ---
 
@@ -240,6 +265,7 @@ TheThingChatApp/
 ### FASE 1: Validación con hardware real (antes de programar más)
 Con un Android con SIM (Hub), un móvil de padre, un Nokia y **2-3 Android viejos de marcas distintas** (para Kids):
 - ¿Cuál es el límite real de SMS automáticos? ¿Cambia si el Hub es la app de SMS predeterminada?
+- ¿Envía y recibe SMS el Hub **solo por 4G** (SMS sobre IMS/VoLTE), como pasará cuando se apague el 2G? ¿Y el Nokia 4G con el operador elegido?
 - ¿Se puede leer el número de la propia SIM (`SubscriptionManager.getPhoneNumber`) con el operador usado?
 - ¿Sobrevive el servicio 24 h con pantalla apagada en esa marca?
 - ¿Llega bien el formato `[Casa] Mama: ...` y el Nokia responde al contexto correcto?
@@ -253,7 +279,8 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 - **App de los padres como punto de entrada:** crear/unirse a familia, cálculo de aparatos y líneas necesarios, panel "Tu familia" con estado en tiempo real y pasos A-D (sección 3).
 - Asistente del Hub con casillas por marca de móvil y comprobación de idoneidad.
 - Alta del padre con verificación por SMS. Alta del Nokia por SMS de bienvenida + "OK".
-- **FamilyMesh Kids:** QR de aprovisionamiento desde la app del padre, alta con código de invitación, launcher fijo, restricciones de Device Owner, lista blanca de llamadas, cambio automático a SMS, liberar móvil.
+- **FamilyMesh Kids:** QR de aprovisionamiento desde la app del padre, alta con código de invitación, launcher fijo, restricciones de Device Owner, lista blanca de llamadas y mensajes, cambio automático a SMS, "¿Dónde está?", horario de colegio, batería en el panel, varias redes Wi-Fi, liberar móvil.
+- Familiar por SMS (abuelos). Versión de protocolo en todas las tramas.
 - Reorganizar `lib/` según la sección 7 y eliminar lo marcado como "se elimina".
 
 ### FASE 3: Capa de SMS
@@ -267,6 +294,7 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 
 ### FASE 5: Salud, restauración y publicación
 - Vigilancia de salud y alertas (incluida temperatura de batería).
+- Botón "Algo no funciona" con diagnóstico automático, "Enviar informe" y página de ayuda.
 - Restaurar Hub desde el móvil de un padre.
 - Piloto en tres escalones: casa del publicador → 3-5 familias conocidas (prueba cerrada de Play) → público. Medir: ¿lo montó la familia sola?, ¿el Hub aguantó 30 días?, SMS gastados al mes.
 - Publicación de FamilyMesh (App Store y Google Play) y FamilyMesh Hub (Google Play); APK de Kids en el servidor del publicador con actualizaciones silenciosas.
