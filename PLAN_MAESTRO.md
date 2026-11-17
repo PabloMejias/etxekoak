@@ -78,6 +78,7 @@ En este documento se usan los nombres técnicos; **en la interfaz, la web y la a
 - Los mensajes llevan un **id generado por quien los escribe** (UUID), así que reenviarlos es inofensivo (idempotencia).
 - Contactos, grupos y lista blanca se cambian mediante **órdenes al Hub**, que es el único que escribe. Sin fusiones CRDT de directorio.
 - Todos los móviles de padres guardan una **copia completa**: sirve como copia de seguridad del Hub.
+- **Cada grupo tiene su propia clave de grupo**, además de la clave familiar. En el MVP todos los grupos son de una sola familia, pero el formato de mensajes, el cifrado y el relé se diseñan desde ya para **grupos entre varias familias** (Fase 6): un mensaje se identifica por grupo, no por familia, y el relé puede alojar grupos compartidos cifrados. Así los grupos de clase no obligan a rehacer el sistema.
 
 ### 2.4 Red
 - **En casa:** WebSocket directo al Hub (IP del QR; si cambia, se redescubre con la baliza UDP).
@@ -355,12 +356,21 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 - Enlace saliente permanente desde el Hub; los clientes prueban Wi-Fi local y si no, el relé.
 - Despliegue en el servidor del publicador con HTTPS.
 
-### FASE 5: Salud, restauración y publicación
+### FASE 5: Salud, restauración y publicación (cierre del MVP)
 - Vigilancia de salud y alertas (incluida temperatura de batería).
 - Botón "Algo no funciona" con diagnóstico automático, "Enviar informe" y página de ayuda.
 - Restaurar Hub desde el móvil de un padre.
 - Piloto en tres escalones: casa del publicador → 3-5 familias conocidas (prueba cerrada de Play) → público. Medir: ¿lo montó la familia sola?, ¿el Hub aguantó 30 días?, SMS gastados al mes.
 - Publicación de FamilyMesh (App Store y Google Play) y FamilyMesh Hub (Google Play); APK de Kids en el servidor del publicador con actualizaciones silenciosas.
+
+### FASE 6: Grupos de clase (siguiente prioridad tras el MVP)
+**Objetivo:** que ningún niño se quede fuera de los grupos de su clase por no tener WhatsApp. **El grupo que incluye a todos es el de FamilyMesh.**
+- **Grupos entre familias** con su propia clave, alojados cifrados en el relé. Cada Base reparte los mensajes a sus Nokia por SMS; los Android capados y las apps los reciben directamente.
+- Cada niño entra **con el aparato que tenga**: Nokia (SMS), Android capado o **smartphone normal con la app FamilyMesh** (nuevo rol "hijo con smartphone", con permisos limitados).
+- **Los padres de cada niño aprueban su entrada.** Un adulto crea el grupo (por ejemplo, un padre delegado de clase) y comparte una invitación; ningún niño entra sin la aprobación de sus propios padres.
+- Moderación básica: quien crea el grupo puede expulsar; los padres pueden sacar a su hijo de cualquier grupo.
+- Coste de SMS: cada Base paga los SMS de sus propios hijos; el resumen y el presupuesto (sección 4) evitan sustos en grupos grandes.
+- **Estrategia de crecimiento:** clase a clase, a través de las AMPA y de los pactos de familias que acuerdan retrasar el móvil. Ver sección 10.
 
 ---
 
@@ -384,14 +394,22 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 
 **Lo que nos diferencia:** une a toda la familia (smartphones, Nokia, Android capado y abuelos sin app) en un solo chat, es gratis y reutiliza aparatos que la familia ya tiene.
 
+**Estrategia de crecimiento: clase a clase.** El mayor riesgo social es que el niño sin smartphone se quede fuera de los grupos de su clase. FamilyMesh se ofrece a las **AMPA y a los pactos de familias que retrasan el móvil** como la herramienta que hace que nadie se quede fuera (grupos de clase, Fase 6). Una clase entera que adopta FamilyMesh trae a todas sus familias a la vez.
+
 **Lo que no merece la pena copiar en el MVP:** seguimiento continuo, zonas seguras, control de tiempo de pantalla por app y filtros de contenido con IA (los Android capados ya no tienen navegador ni apps). Se reevaluará tras el piloto según lo que pidan las familias.
 
 ---
 
 ## 11. IDEAS PARA DESPUÉS DEL MVP
 
-### 11.1 Grupos curados para niños con Android
-Los niños con FamilyMesh Kids podrían entrar en **grupos de chat concretos aprobados por sus padres** (por ejemplo, el de amigos del cole o el del equipo de fútbol).
-- **Implicación de arquitectura:** si el grupo incluye niños de **otras familias**, varias Bases tendrían que hablar entre sí (federación entre familias), algo que el diseño actual no contempla: hoy cada familia es un sistema cerrado con su propia clave.
-- **Preguntas a resolver antes de diseñarlo:** quién crea y modera el grupo, cómo aprueban los padres de cada niño su entrada, si pueden entrar niños con Nokia (por SMS) y quién paga los SMS de un grupo entre familias.
-- **Cuidado:** que no se convierta en una red social abierta; la aprobación de los padres de cada miembro es imprescindible.
+### 11.1 Grupos curados por los padres → **pasa a ser la Fase 6 (grupos de clase)**
+La idea original (niños con Android en grupos concretos aprobados por sus padres) se amplía a todos los aparatos y se convierte en la siguiente prioridad tras el MVP. Ver Fase 6.
+
+### 11.2 Conexión oficial con WhatsApp (DMA) — en vigilancia
+- La ley europea de mercados digitales obliga a WhatsApp a interoperar con otras apps en la UE. **Funciona para chats de uno a uno** (BirdyChat lo completó en mayo de 2026); **los grupos aún no** (julio de 2026).
+- Requisitos: acuerdo con Meta, cifrado Signal y que el otro usuario active los "chats de terceros" en su WhatsApp.
+- Solo serviría para el **Android capado**: con un Nokia, La Base tendría que descifrar para pasar a SMS, lo que rompe el cifrado de extremo a extremo que exige Meta. Pendiente de aclarar cómo encajan sus condiciones con menores de 13 años.
+- **Se reevalúa cuando WhatsApp abra los grupos a terceros.**
+
+### 11.3 Puentes no oficiales con WhatsApp — descartado
+Violan las condiciones de WhatsApp, provocan bloqueos de cuentas y obligan a que el niño tenga cuenta de WhatsApp: justo lo que los padres quieren evitar.
