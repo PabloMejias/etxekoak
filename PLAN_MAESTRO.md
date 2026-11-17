@@ -123,7 +123,7 @@ Se indican los otros adultos y cada hijo con su aparato (**Nokia** o **Android**
 
 **Móviles KaiOS** (por ejemplo Nokia 2780 Flip) **se tratan igual que un Nokia: por SMS.** KaiOS sigue en venta, pero en sus versiones actuales no se pueden instalar apps propias y la única vía, la tienda KaiStore, exigía según su normativa de publicación que las apps muestren anuncios de KaiAds: incompatible con un servicio gratuito y sin anuncios (verificar si cambia).
 
-Para lo que falte, la app explica qué comprar y por qué (Android reacondicionado, tarifa con SMS ilimitados).
+Para lo que falte, la app explica qué comprar y por qué (Android reacondicionado) y **recomienda tarifas concretas** (sección 3.4).
 
 ### Pantalla 3 · Panel "Tu familia" (centro de todo, también después del alta)
 Una tarjeta por aparato con su estado en tiempo real; se puede dejar a medias y retomar:
@@ -196,6 +196,29 @@ Se muestra tal cual en la web y al empezar el alta:
 4. Hacer una foto a la pegatina del router.
 5. En el Nokia: marcar `*#06#` para la foto, y que el niño responda "OK" y guarde el contacto "FAMILIA".
 
+### 3.4 Recomendador de tarifas
+La app conoce las tarifas de los operadores españoles y recomienda, para **cada línea que haga falta**, las que incluyen **SMS ilimitados**.
+
+**Catálogo de tarifas (remoto, mantenido por el publicador):** no existe una fuente oficial ni API de tarifas móviles (el comparador de la CNMC solo cubre energía), y extraer datos de las webs de los operadores es frágil y choca con sus condiciones de uso. Por eso el catálogo es una lista **revisada a mano** y servida desde el relé, igual que las listas de compatibilidad (se actualiza sin publicar versiones nuevas). Cada tarifa guarda:
+- operador, nombre y precio; **red sobre la que funciona** (Movistar, Vodafone, Orange, Digi...);
+- llamadas, **SMS (ilimitados / límite / de pago)** y datos; permanencia;
+- **letra pequeña de los SMS**: límite de destinatarios distintos al mes, prohibición de envíos automatizados o masivos;
+- enlace a la página oficial y **fecha de la última revisión**.
+
+**Mantenimiento semiautomático:** una herramienta del publicador (`tools/tariffs/`) comprueba cada semana si ha cambiado la página oficial de cada tarifa y avisa de cuáles revisar. Una tarifa sin revisar en 45 días deja de mostrar el precio ("consulta el precio en su web").
+
+**Cómo recomienda:**
+| Línea | Criterio |
+|---|---|
+| **La Base** | SMS ilimitados **sin límites que choquen con su uso** (pocos destinatarios, todos de la familia, pero envío automático); datos innecesarios; la más barata en una **red con buena cobertura en casa** |
+| **Nokia del hijo** | Llamadas y SMS ilimitados; red **compatible con el VoLTE de ese modelo** (cruce con la lista de compatibles por TAC y red) |
+| **Android del hijo** | Llamadas y SMS ilimitados; datos opcionales y pocos |
+
+- **Cobertura:** la app pregunta *"¿Con qué compañía tenéis buena cobertura en casa?"* (en Android puede proponer la red del móvil del adulto) y prioriza tarifas sobre esa red.
+- **Primera opción siempre:** *"Pregunta a tu compañía actual por una línea adicional"*: en muchos paquetes familiares es lo más barato.
+- **Neutralidad:** sin enlaces de afiliado ni acuerdos con operadores, coherente con "gratis y sin publicidad". Se muestra siempre la fecha de revisión y el aviso *"comprueba las condiciones en la web del operador antes de contratar"*.
+- **Después del alta:** si La Base detecta que un SMS falla por saldo, o el contador del mes se acerca al límite de destinatarios de su tarifa, avisa a los padres.
+
 ### 3.3 FamilyMesh Kids: el Android capado (punto fuerte del producto)
 **Instalación sin ordenador** con el método de Android para móviles de empresa (aprovisionamiento por QR, Android 7 o superior):
 1. En la app del padre (paso D): la app genera un **QR de aprovisionamiento** con: dirección de descarga del APK de Kids, huella de su firma, Wi-Fi de casa y un **código de invitación de un solo uso** de la familia.
@@ -261,6 +284,7 @@ Se hace **una sola vez** y la guía `tools/publisher/setup.sh` (`--check` solo c
 | Proyecto Firebase | `firebase projects:create` (automático) | Proyecto para FCM |
 | App Android en Firebase | `firebase apps:create` + `firebase apps:sdkconfig` (automático) | `secrets/google-services.json` |
 | Credencial de servicio FCM | Consola Firebase → Configuración → Cuentas de servicio → Generar clave | `secrets/fcm-service-account.json` |
+| Catálogo de tarifas | Revisión inicial de las tarifas con SMS ilimitados de los principales operadores y marcas; después, revisión de los avisos semanales de `tools/tariffs/` | Catálogo publicado en el relé |
 | Relé | Servidor pequeño de pago (~5 €/mes) con HTTPS. No usar un servidor doméstico: si cae, se quedan sin avisos todas las familias | `secrets/relay.env` |
 | Claves de firma de Kids y de La Base | Keystores propios (los APK se sirven desde nuestro servidor; en Play, La Base usa la misma clave eligiendo "usar mi propia clave de firma"). Su huella SHA-256 va en el código de aprovisionamiento. **Si se pierden, los móviles ya configurados no pueden actualizarse** | `secrets/kids-release.jks`, `secrets/hub-release.jks` + copia de seguridad fuera del ordenador |
 | Descarga de Kids y La Base | El relé (o el mismo servidor) sirve los APK firmados por HTTPS y su versión actual para las actualizaciones silenciosas | URLs estables de los APK |
@@ -340,6 +364,7 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 - **App de los padres como punto de entrada:** crear/unirse a familia, cálculo de aparatos y líneas necesarios, panel "Tu familia" con estado en tiempo real y pasos A-D (sección 3).
 - La Base por QR de fábrica como dueña del dispositivo y autoconfiguración completa; vía alternativa por Google Play con lista de ajustes por marca.
 - Identificación del Nokia por IMEI con la cámara (TAC) y Wi-Fi desde la pegatina del router.
+- Recomendador de tarifas con catálogo remoto (sección 3.4) y herramienta `tools/tariffs/` de revisión semanal.
 - Glosario de la sección 1.1 aplicado a toda la interfaz (test que falle si aparece una palabra prohibida en los textos de la app).
 - Validación de aparatos (sección 3.1) y listas de compatibilidad remotas.
 - Alta del padre con verificación por SMS. Alta del Nokia por SMS de bienvenida + "OK".
