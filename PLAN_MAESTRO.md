@@ -44,9 +44,11 @@ El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 | **FamilyMesh Kids** | Android `com.familymesh.kids` | Android (viejo) de un hijo, convertido en **móvil capado** | Se instala sola al configurar el móvil de fábrica con un QR (sección 3.1). APK servido desde el servidor del publicador, firmado por el desarrollador verificado. **No pasa por Google Play** |
 | **FamilyMesh Hub** | Android `com.familymesh.hub` | El móvil viejo con SIM | **Google Play** como **app de SMS predeterminada** (caso permitido por la política de permisos SMS). Plan B: APK firmado por el desarrollador verificado |
 
+**Requisitos del Hub:** móvil o tablet **Android 8 o superior con SIM que admita SMS** (no basta una SIM solo de datos). El asistente lo comprueba nada más abrirse (función de mensajería del sistema + SIM activa) y, si no se cumple, lo dice claramente antes de seguir. **iPhone e iPad no pueden ser Hub**: iOS no permite a las apps enviar SMS sin que una persona pulse "Enviar", ni leer los SMS entrantes, y suspende las apps en segundo plano. Sí funcionan como dispositivos de los padres. Para familias sin Android, se recomendará en la web un Android reacondicionado barato.
+
 ### 2.2 Roles (solo tres, sin asignación manual)
-- **Hub:** lo decide la app que se instala (FamilyMesh Hub).
-- **Padre:** quien escanea el QR del Hub con la app FamilyMesh.
+- **Hub:** lo decide la app que se instala (FamilyMesh Hub), unida a la familia escaneando el QR de la app de un adulto.
+- **Adulto:** quien crea la familia en la app FamilyMesh, o quien entra con una invitación de otro adulto.
 - **Hijo:** con Nokia (se da de alta por SMS) o con Android capado (FamilyMesh Kids, instalado con el QR de fábrica). **Los dos tipos son parte del producto desde la primera versión.**
 
 ### 2.3 Datos
@@ -69,19 +71,61 @@ El usuario no programa. Tú eres el arquitecto y desarrollador principal.
 
 ---
 
-## 3. PUESTA EN MARCHA AUTOMATIZADA
+## 3. PUESTA EN MARCHA: TODO DESDE LA APP DE LOS PADRES
 
-| Quién | Qué hace la familia | Qué hace el sistema solo |
+**Un único punto de entrada.** La familia solo se descarga **FamilyMesh** en el móvil de un padre. Desde ahí la app crea la familia, calcula qué aparatos y líneas hacen falta, y guía y configura cada uno. La familia nace en el móvil del padre (que genera la clave familiar) y los demás aparatos se unen escaneando QR que muestra esa app.
+
+### Pantalla 1 · Bienvenida
+- **Crear mi familia:** nombre de la familia y del adulto. Se genera la **clave familiar** y se guarda en almacenamiento seguro.
+- **Unirme a una familia:** para el segundo adulto (abre el enlace de invitación).
+
+### Pantalla 2 · "¿Quién hay en tu familia?" y lista de lo necesario
+Se indican los otros adultos y cada hijo con su aparato (**Nokia** o **Android**). La app calcula y muestra **qué hace falta**, marcando lo que la familia ya tiene:
+
+| Si la familia tiene… | Aparato | Línea SIM |
 |---|---|---|
-| **Hub** (~5 min) | Instala FamilyMesh Hub desde Google Play y sigue un asistente con casillas que se ponen en verde | Detecta la SIM y su número (si el operador no lo expone, lo pide una vez); pide ser app de SMS predeterminada; guía los ajustes de batería **según la marca** (Samsung, Xiaomi, Huawei, Oppo...) con enlaces directos a cada pantalla y comprueba lo que se pueda comprobar; registra la familia en el relé; muestra el QR |
-| **Padre** (~1 min) | Instala la app de la tienda, escanea el QR y acepta notificaciones | Abre el SMS con un código ya escrito hacia el número del Hub. Al enviarlo, el Hub **aprende el número del padre y prueba que el SMS funciona** en los dos sentidos |
-| **Hijo con Nokia** (~30 s) | Un padre escribe nombre y número en la app | El Hub envía: *"Hola Lucas, guarda este número como FAMILIA y responde OK"*. Al responder OK queda dado de alta y recibe los atajos de sus grupos |
-| **Hijo con Android capado** (~10 min) | Restablece de fábrica el Android, toca 6 veces la pantalla de bienvenida y escanea el QR que muestra la app del padre | Android descarga e instala FamilyMesh Kids como **dueña del dispositivo** y queda bloqueado (ver 3.1) |
-| **Restaurar Hub** | Instala FamilyMesh Hub en otro móvil, elige "Restaurar" y un padre escanea | Copia la familia completa desde el móvil del padre |
+| Siempre | 1 **Hub**: móvil o tablet Android 8+ que admita SMS | **SMS ilimitados** (datos no necesarios) |
+| Hijo con Nokia | Cualquier móvil básico que envíe SMS | Llamadas + SMS |
+| Hijo con Android | Android 7+ que se pueda restablecer de fábrica | Llamadas + SMS; datos opcionales (sin datos, fuera de casa usa SMS) |
+| Cada adulto | Su móvil (iPhone o Android) | La que ya tiene |
+
+Para lo que falte, la app explica qué comprar y por qué (Android reacondicionado, tarifa con SMS ilimitados).
+
+### Pantalla 3 · Panel "Tu familia" (centro de todo, también después del alta)
+Una tarjeta por aparato con su estado en tiempo real; se puede dejar a medias y retomar:
+> 🏠 Hub · *pendiente* · Papá ✓ · Mamá · *invitación enviada* · Lucas (Nokia) · *esperando "OK"* · Ana (Android) · *pendiente*
+
+**El Hub va siempre primero** (la app explica que sin él no hay SMS ni hijos). Después del alta, el panel muestra el estado del Hub, los SMS del mes y permite añadir, quitar o liberar aparatos.
+
+### Paso A · Configurar el Hub
+1. La app muestra un QR que, leído con la cámara del Android viejo, abre **FamilyMesh Hub en Google Play** (o la descarga directa del APK si ese móvil no tiene cuenta de Google).
+2. Hub se abre pidiendo *"Escanea el código de la app de tu familia"*; el padre le muestra el QR con la clave familiar (alternativa: código de 8 letras si la cámara no funciona).
+3. **Comprobación de idoneidad inmediata:** Android 8+, función de SMS y SIM activa. Si no sirve, se dice aquí y la app propone alternativas.
+4. Lista de ajustes con casillas (app de SMS predeterminada, batería según la marca, conexión con el relé). **El padre ve el progreso en su propio móvil.**
+5. Verificación final: la app del padre abre el SMS con un código ya escrito hacia el número del Hub; al llegar, el Hub aprende el número del padre y queda probado el SMS en los dos sentidos.
+
+### Paso B · Otro adulto
+"Invitar" comparte un enlace (WhatsApp, SMS...). El otro adulto instala la app, abre el enlace y entra directamente (la invitación lleva un código de un solo uso). Su número se verifica igual que en el paso A.5.
+
+### Paso C · Hijo con Nokia
+1. Guía ilustrada de lo físico: meter la SIM, cargar, encender.
+2. El padre introduce el número (o lo elige de sus contactos).
+3. El Hub envía: *"Hola Lucas, guarda este número como FAMILIA y responde OK"*. La tarjeta pasa de *esperando OK* a ✓ al recibir la respuesta, y el Hub le envía sus atajos de grupo y el comando `AYUDA`.
+
+### Paso D · Hijo con Android
+1. La app pide **una vez** el nombre y la contraseña del Wi-Fi de casa (ni iOS ni Android permiten leerlos) y genera el QR de aprovisionamiento (sección 3.1).
+2. Guía ilustrada: restablecer de fábrica (instrucciones según la marca), tocar 6 veces la bienvenida, escanear.
+3. La tarjeta muestra el avance en directo: *descargando → instalando → bloqueando → Ana conectada ✓*. Si la marca o la versión no lo admiten, se indica en ese momento.
+
+### Grupos y atajos automáticos
+Al dar de alta la familia se crean solos el grupo **"Familia"** y un chat directo entre cada adulto y cada hijo. Los atajos de los Nokia se generan con la inicial (`M` mamá, `P` papá, `F` familia; se desambiguan si se repiten). Los padres solo tocan esto si quieren más grupos.
+
+### Restaurar el Hub
+En el panel, *Hub → Sustituir*: se repite el paso A con otro Android y la familia completa se copia desde el móvil del padre.
 
 ### 3.1 FamilyMesh Kids: el Android capado (punto fuerte del producto)
 **Instalación sin ordenador** con el método de Android para móviles de empresa (aprovisionamiento por QR, Android 7 o superior):
-1. En la app del padre: *Añadir hijo → Tiene un Android*. La app genera un **QR de aprovisionamiento** con: dirección de descarga del APK de Kids, huella de su firma, Wi-Fi de casa y un **código de invitación de un solo uso** de la familia.
+1. En la app del padre (paso D): la app genera un **QR de aprovisionamiento** con: dirección de descarga del APK de Kids, huella de su firma, Wi-Fi de casa y un **código de invitación de un solo uso** de la familia.
 2. El padre restablece de fábrica el Android y **toca 6 veces** la pantalla de bienvenida: se abre el lector de QR del sistema.
 3. Android se conecta al Wi-Fi, descarga Kids, la convierte en **Device Owner** y la abre. Kids se une a la familia con el código de invitación, sin más pasos.
 
@@ -206,7 +250,8 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 ### FASE 2: Tres apps y puesta en marcha
 - Flavors `hub`, `family` y `kids` con manifiestos separados (SMS en Hub y Kids; Device Owner solo en Kids).
 - Hub como app de SMS predeterminada (receptor `SMS_DELIVER`, servicio de respuesta rápida y actividad de redacción mínimas).
-- Asistente del Hub con casillas por marca de móvil.
+- **App de los padres como punto de entrada:** crear/unirse a familia, cálculo de aparatos y líneas necesarios, panel "Tu familia" con estado en tiempo real y pasos A-D (sección 3).
+- Asistente del Hub con casillas por marca de móvil y comprobación de idoneidad.
 - Alta del padre con verificación por SMS. Alta del Nokia por SMS de bienvenida + "OK".
 - **FamilyMesh Kids:** QR de aprovisionamiento desde la app del padre, alta con código de invitación, launcher fijo, restricciones de Device Owner, lista blanca de llamadas, cambio automático a SMS, liberar móvil.
 - Reorganizar `lib/` según la sección 7 y eliminar lo marcado como "se elimina".
