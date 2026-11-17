@@ -101,6 +101,8 @@ Se indican los otros adultos y cada hijo con su aparato (**Nokia** o **Android**
 
 **Por qué no se usan apps en el Nokia:** los Nokia actuales (Series 30+) no admiten apps; los que sí (Series 40 con Java J2ME, anteriores a 2014) son solo 2G/3G y dejarán de funcionar con el apagado de esas redes, y sus apps sin firmar piden permiso en cada envío. El SMS es lo único que funciona en cualquier Nokia y lo seguirá haciendo.
 
+**Móviles KaiOS** (por ejemplo Nokia 2780 Flip) **se tratan igual que un Nokia: por SMS.** KaiOS sigue en venta, pero en sus versiones actuales no se pueden instalar apps propias y la única vía, la tienda KaiStore, exigía según su normativa de publicación que las apps muestren anuncios de KaiAds: incompatible con un servicio gratuito y sin anuncios (verificar si cambia).
+
 Para lo que falte, la app explica qué comprar y por qué (Android reacondicionado, tarifa con SMS ilimitados).
 
 ### Pantalla 3 · Panel "Tu familia" (centro de todo, también después del alta)
@@ -148,6 +150,8 @@ En el panel, *Hub → Sustituir*: se repite el paso A con otro Android y la fami
 | **Nokia del hijo** | No ejecuta software: el padre **elige el modelo** en la app, de la lista de compatibles (4G con VoLTE verificado en operadores españoles). El "OK" del niño confirma que el SMS funciona | Modelo fuera de la lista. Salidas: ver modelos recomendados o **"Pedir que se revise mi modelo"** (llega al publicador) |
 | **Móviles de los adultos** | Las tiendas impiden instalar en sistemas no soportados (iOS 15+, Android según `minSdk`) | Automático |
 | **Familiar por SMS** | Solo el "OK" | No responde |
+
+**Cómo se construye la lista de Nokia compatibles:** no existe una lista pública de modelos con VoLTE por operador. Se cruzan (1) las fichas técnicas de HMD (y de otras marcas de móviles básicos), (2) las páginas de "terminales compatibles con VoLTE" de Movistar, Vodafone, Orange y sus marcas, y (3) pruebas propias (Fase 1) y peticiones de revisión de las familias. **Se revisa cada vez que HMD lanza o retira modelos** (en 2026 lanzó cuatro Nokia 4G con Series 30+ y retiró varios, entre ellos el 3210 de 2024).
 
 **Listas de compatibilidad remotas:** los modelos de Nokia aceptados y las marcas/modelos de Android incompatibles con el QR de fábrica se sirven desde el relé. El publicador las amplía o corrige **sin publicar versión nueva** de las apps. Las apps guardan la última copia para funcionar sin conexión.
 
@@ -271,7 +275,7 @@ TheThingChatApp/
 - **Se reutiliza:** códec GSM-7, enrutador uSMS, cifrado de tramas y anti-repetición, `HubServer`, `P2PClient`, base de datos y sincronización por secuencia, SOS, `EngineHolder` + servicio 24/7 + `BootReceiver`, `SmsSender` con confirmación real, emparejamiento por QR, pantalla del kiosco y `KioskController`/`KioskAdminReceiver` (base de FamilyMesh Kids).
 - **Se simplifica:** el árbitro entre varios móviles con SIM pasa a ser una cola de SMS con resumen (solo el Hub envía). El directorio deja de fusionarse por CRDT y pasa a órdenes al Hub.
 - **Se elimina:** `ai_orchestrator/` (Mesa Redonda con IA), aprovisionamiento por Bluetooth (OBEX/AT), J2ME, WebRTC, envío y reenvío de SMS desde móviles de padres.
-- **Se congela:** portal micro-web KaiOS (se mantiene el código, sin desarrollo nuevo).
+- **Se congela:** portal micro-web KaiOS (se mantiene el código, sin desarrollo nuevo; los KaiOS se atienden por SMS como un Nokia).
 
 ---
 
@@ -321,3 +325,21 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 ## 9. ESTADO Y HALLAZGOS
 - **v1 (commit `5b048e9`):** 89 tests en verde, `flutter analyze` sin avisos, APK e iOS compilan. Nada probado aún en hardware real.
 - **Fase 1:** pendiente.
+
+---
+
+## 10. COMPETENCIA Y POSICIONAMIENTO
+
+| | **HMD Fusion X1** (con Xplora) | **Google Family Link** | **Relojes infantiles** (p. ej. Xplora) | **FamilyMesh** |
+|---|---|---|---|---|
+| Qué es | Smartphone Android para niños con control parental de serie | Control parental gratuito para un Android normal | Reloj con llamadas, mensajes y localización | Chat familiar con Hub en casa: Nokia por SMS + Android capado |
+| Coste | ~270 € + 4,99 €/mes para controles completos | Gratis | Reloj + suscripción | **Gratis**, reutilizando un Android viejo |
+| Niño con Nokia | No | No | No | **Sí**, en el mismo chat |
+| Abuelos sin app | No | No | No | **Sí**, por SMS |
+| Bloqueo del móvil | Total (de fábrica) | Parcial (el niño tiene un smartphone completo) | No aplica | Total (Device Owner con QR de fábrica) |
+| Localización | Continua, zonas seguras | Sí | Continua | **Solo a petición** (menos invasivo) |
+| Dependencia de un proveedor | HMD + Xplora | Google | Fabricante del reloj | Mínima: los datos viven en el Hub de casa, cifrados de extremo a extremo |
+
+**Lo que nos diferencia:** une a toda la familia (smartphones, Nokia, Android capado y abuelos sin app) en un solo chat, es gratis y reutiliza aparatos que la familia ya tiene.
+
+**Lo que no merece la pena copiar en el MVP:** seguimiento continuo, zonas seguras, control de tiempo de pantalla por app y filtros de contenido con IA (los Android capados ya no tienen navegador ni apps). Se reevaluará tras el piloto según lo que pidan las familias.
