@@ -138,6 +138,21 @@ Al dar de alta la familia se crean solos el grupo **"Familia"** y un chat direct
 ### Restaurar el Hub
 En el panel, *Hub → Sustituir*: se repite el paso A con otro Android y la familia completa se copia desde el móvil del padre.
 
+### 3.0 Validación de aparatos: la app rechaza lo que no cumple
+**Regla:** un aparato que no cumple los requisitos **no se da de alta**. Se rechaza en el momento de configurarlo, con el motivo en lenguaje claro y qué hacer (qué comprar o qué cambiar). Su tarjeta en el panel queda como *"No apto"*.
+
+| Aparato | Cómo se comprueba | Motivos de rechazo |
+|---|---|---|
+| **Hub** | La app se ejecuta en él: versión de Android, función de SMS del sistema, SIM activa, registro en red 4G. **Prueba real:** el SMS de verificación del padre (ida y vuelta) debe funcionar con el Hub conectado en 4G | Android < 8 · sin función de SMS · sin SIM · sin 4G · falla la prueba de SMS |
+| **Android del hijo (Kids)** | Comprobación en el primer arranque tras el QR de fábrica (el método QR ya exige Android 7+) | Sin 4G · sin SIM · marca en la lista de incompatibles. Si no cumple, **Kids libera el móvil sola** (lo devuelve a estado de fábrica) y la app del padre explica el motivo |
+| **Nokia del hijo** | No ejecuta software: el padre **elige el modelo** en la app, de la lista de compatibles (4G con VoLTE verificado en operadores españoles). El "OK" del niño confirma que el SMS funciona | Modelo fuera de la lista. Salidas: ver modelos recomendados o **"Pedir que se revise mi modelo"** (llega al publicador) |
+| **Móviles de los adultos** | Las tiendas impiden instalar en sistemas no soportados (iOS 15+, Android según `minSdk`) | Automático |
+| **Familiar por SMS** | Solo el "OK" | No responde |
+
+**Listas de compatibilidad remotas:** los modelos de Nokia aceptados y las marcas/modelos de Android incompatibles con el QR de fábrica se sirven desde el relé. El publicador las amplía o corrige **sin publicar versión nueva** de las apps. Las apps guardan la última copia para funcionar sin conexión.
+
+**Después del alta**, si un aparato deja de cumplir (se quita la SIM, se pierde el 4G), no se expulsa: lo detecta la vigilancia de salud (sección 5) y avisa a los padres.
+
 ### 3.1 FamilyMesh Kids: el Android capado (punto fuerte del producto)
 **Instalación sin ordenador** con el método de Android para móviles de empresa (aprovisionamiento por QR, Android 7 o superior):
 1. En la app del padre (paso D): la app genera un **QR de aprovisionamiento** con: dirección de descarga del APK de Kids, huella de su firma, Wi-Fi de casa y un **código de invitación de un solo uso** de la familia.
@@ -268,6 +283,7 @@ Con un Android con SIM (Hub), un móvil de padre, un Nokia y **2-3 Android viejo
 - ¿Envía y recibe SMS el Hub **solo por 4G** (SMS sobre IMS/VoLTE), como pasará cuando se apague el 2G? ¿Y el Nokia 4G con el operador elegido?
 - ¿Se puede leer el número de la propia SIM (`SubscriptionManager.getPhoneNumber`) con el operador usado?
 - ¿Sobrevive el servicio 24 h con pantalla apagada en esa marca?
+- ¿Se puede detectar de forma fiable el registro en 4G desde la app (Hub y Kids)? Primeros modelos de Nokia 4G con VoLTE para la lista de compatibles.
 - ¿Llega bien el formato `[Casa] Mama: ...` y el Nokia responde al contexto correcto?
 - **Kids:** ¿funciona el QR de fábrica (6 toques) en cada marca? ¿Qué restricciones de Device Owner respeta cada fabricante? ¿Se puede llamar, recibir llamadas filtradas y cambiar a SMS sin datos?
 
@@ -278,6 +294,7 @@ Resultado: tabla de hallazgos añadida a la sección 9 de este plan.
 - Hub como app de SMS predeterminada (receptor `SMS_DELIVER`, servicio de respuesta rápida y actividad de redacción mínimas).
 - **App de los padres como punto de entrada:** crear/unirse a familia, cálculo de aparatos y líneas necesarios, panel "Tu familia" con estado en tiempo real y pasos A-D (sección 3).
 - Asistente del Hub con casillas por marca de móvil y comprobación de idoneidad.
+- Validación de aparatos (sección 3.0) y listas de compatibilidad remotas.
 - Alta del padre con verificación por SMS. Alta del Nokia por SMS de bienvenida + "OK".
 - **FamilyMesh Kids:** QR de aprovisionamiento desde la app del padre, alta con código de invitación, launcher fijo, restricciones de Device Owner, lista blanca de llamadas y mensajes, cambio automático a SMS, "¿Dónde está?", horario de colegio, batería en el panel, varias redes Wi-Fi, liberar móvil.
 - Familiar por SMS (abuelos). Versión de protocolo en todas las tramas.
