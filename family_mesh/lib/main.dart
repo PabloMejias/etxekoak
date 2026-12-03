@@ -20,7 +20,6 @@ import 'core/runtime/family_runtime.dart';
 import 'features/pairing/pairing_screen.dart';
 import 'features/child_kiosk/child_kiosk_screen.dart';
 import 'features/home_hub/home_hub_screen.dart';
-import 'features/onboarding_roundtable/roundtable_screen.dart';
 import 'features/parent_chat/parent_chat_screen.dart';
 
 void main() async {
@@ -1693,17 +1692,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
           onTap: () => Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => const ParentChatScreen()),
-          ),
-        ),
-        const SizedBox(height: 12),
-        _buildRoleTile(
-          title: 'Asistente "Mesa Redonda"',
-          subtitle: 'Configuración automática por Bluetooth de Smartphones y Nokias.',
-          icon: Icons.table_restaurant_rounded,
-          color: Colors.blueAccent,
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const RoundtableScreen()),
           ),
         ),
         const SizedBox(height: 12),

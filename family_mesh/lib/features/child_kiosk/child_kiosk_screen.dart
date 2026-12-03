@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../ai_orchestrator/media_translator.dart';
+import '../../core/protocol/media_sms.dart';
 import '../../core/database/database_service.dart';
 import '../../core/database/hlc.dart';
 import '../../core/database/models/group_model.dart';
@@ -461,7 +461,7 @@ class _ChildKioskScreenState extends State<ChildKioskScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Toma una foto rápida y se enviará al chat familiar con descripción automática por IA para los dumbphones.',
+              'Toma una foto rápida y se enviará al chat familiar. Los Nokia de la familia reciben un SMS con el pie de foto.',
               style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ],
@@ -478,11 +478,9 @@ class _ChildKioskScreenState extends State<ChildKioskScreen> {
               final groupId = group?.id ?? 'default_kiosk_group';
               final groupName = group?.name ?? 'Familia';
 
-              final translator = MediaTranslator();
-              final translated = await translator.translatePhotoToSms(
+              final translated = MediaSms.photo(
                 groupName: groupName,
                 senderName: widget.childName,
-                imagePath: 'assets/kiosk_photo.jpg',
                 caption: 'Foto tomada por el nino desde el modo kiosco',
               );
 

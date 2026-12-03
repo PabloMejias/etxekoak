@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/runtime/family_runtime.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../ai_orchestrator/media_translator.dart';
+import '../../core/protocol/media_sms.dart';
 import '../../core/database/database_service.dart';
 import '../../core/database/hlc.dart';
 import '../../core/database/models/group_model.dart';
@@ -827,14 +827,12 @@ class _ParentConversationScreenState extends State<ParentConversationScreen> {
     await _loadMessages();
   }
 
-  /// Simulación de envío de foto traducida automáticamente por IA para dumbphones (Fase 4 y 5)
-  Future<void> _sendPhotoWithAiTranslation() async {
-    final translator = MediaTranslator();
+  /// Simulación de envío de foto: los Nokia la reciben como SMS con el pie de foto
+  Future<void> _sendPhoto() async {
     const samplePhotoCaption = 'Pizza familiar en la mesa del comedor';
-    final translatedSms = await translator.translatePhotoToSms(
+    final translatedSms = MediaSms.photo(
       groupName: widget.group.name,
       senderName: widget.senderName,
-      imagePath: 'assets/sample_photo.jpg',
       caption: samplePhotoCaption,
     );
 
@@ -846,7 +844,7 @@ class _ParentConversationScreenState extends State<ParentConversationScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Foto procesada por IA y traducida a SMS: "$translatedSms"'),
+          content: Text('Foto enviada. Los Nokia reciben: "$translatedSms"'),
           backgroundColor: Colors.teal[800],
         ),
       );
@@ -879,8 +877,8 @@ class _ParentConversationScreenState extends State<ParentConversationScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.photo_camera_rounded),
-            tooltip: 'Enviar foto traducida por IA',
-            onPressed: _sendPhotoWithAiTranslation,
+            tooltip: 'Enviar foto',
+            onPressed: _sendPhoto,
           ),
         ],
       ),
@@ -1025,8 +1023,8 @@ class _ParentConversationScreenState extends State<ParentConversationScreen> {
                   children: [
                     IconButton(
                       icon: const Icon(Icons.camera_alt, color: Color(0xFF075E54)),
-                      tooltip: 'Adjuntar Foto (IA)',
-                      onPressed: _sendPhotoWithAiTranslation,
+                      tooltip: 'Adjuntar foto',
+                      onPressed: _sendPhoto,
                     ),
                     Expanded(
                       child: TextField(

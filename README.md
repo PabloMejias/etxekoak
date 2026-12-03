@@ -1,10 +1,12 @@
-# FamilyMesh
+# Etxekoak
+
+> Antes llamado FamilyMesh. El código y los identificadores de las apps todavía usan ese nombre interno; se cambiará al separar las tres apps (Fase 2).
 
 **La forma fácil de que tus hijos hablen con su familia, sin darles un smartphone.**
 
 FamilyMesh une en un solo chat familiar a los adultos (iPhone o Android), a los hijos con un móvil básico tipo Nokia (por SMS), a los hijos con un Android antiguo convertido en móvil protegido y a los abuelos sin app. Es gratis, sin anuncios, y reutiliza aparatos que la familia ya tiene.
 
-> **Estado (noviembre de 2026):** el diseño completo está en [`PLAN_MAESTRO.md`](PLAN_MAESTRO.md) (v2). El código actual es el **prototipo v1** (una sola app con todos los roles), con 89 tests en verde, pero **aún no se ha probado en teléfonos reales** ni reorganizado según el plan v2. El siguiente paso es la Fase 1: validación con hardware real.
+> **Estado (noviembre de 2026):** el diseño completo está en [`PLAN_MAESTRO.md`](PLAN_MAESTRO.md) (v2). El código actual es el **prototipo v1** (una sola app con todos los roles), con 78 tests en verde, pero **aún no se ha probado en teléfonos reales** ni reorganizado según el plan v2. El siguiente paso es la Fase 1: validación con hardware real.
 
 ---
 
@@ -59,7 +61,7 @@ Todo lo demás (comprobar que cada aparato sirve, instalar, dar permisos, ajuste
 | Servicio 24/7 en Android, arranque tras reinicio, SMS recibidos con la app cerrada | ✅ Implementado (sin probar en hardware) |
 | Emparejamiento por QR | ✅ Implementado (versión v1: el móvil del adulto escanea a La Base) |
 | Modo kiosco: launcher, PIN con PBKDF2, bloqueo por intentos | ✅ Implementado (sin aprovisionamiento por QR de fábrica) |
-| Asistente de IA y Bluetooth (Mesa Redonda) | ⚠️ Existe, pero el plan v2 lo **elimina** |
+| Asistente de IA (Mesa Redonda) | 🗑️ Eliminado: las fotos y audios llegan a los Nokia como SMS con su pie de foto, sin servicios externos |
 | Tres apps separadas, alta guiada, La Base y Kids como dueñas del dispositivo, relé con avisos push, recomendador de tarifas | 📝 Diseñado en el plan v2, **pendiente** |
 
 ## Estructura actual del repositorio
@@ -70,9 +72,8 @@ TheThingChatApp/
 ├── family_mesh/             # App Flutter (prototipo v1)
 │   ├── lib/core/            # Base de datos, protocolo SMS, red, seguridad, runtime
 │   ├── lib/features/        # Pantallas: chat de adultos, La Base, kiosco, emparejamiento
-│   ├── lib/ai_orchestrator/ # Asistente de IA (se eliminará en v2)
 │   ├── android/             # Kotlin: SMS, servicio 24/7, kiosco, Bluetooth
-│   └── test/                # 89 tests
+│   └── test/                # 78 tests
 ├── tools/publisher/         # Asistente de configuración del publicador (Apple, Firebase)
 └── secrets/                 # Claves del publicador (excluido de git)
 ```
@@ -89,7 +90,7 @@ La estructura objetivo (tres flavors, `relay/`, `tools/tariffs/`) está en la se
 cd family_mesh
 flutter pub get
 flutter analyze      # sin avisos
-flutter test         # 89 tests
+flutter test         # 78 tests
 flutter run
 ```
 
@@ -108,3 +109,7 @@ tools/publisher/setup.sh --check   # solo comprueba
 - **Privacidad:** los mensajes viven en La Base de cada casa y viajan cifrados de extremo a extremo.
 - **Nada técnico para la familia:** si un adulto tiene que entender algo técnico para que funcione, es un fallo de diseño.
 - **Reutilizar:** La Base y el móvil protegido son Android antiguos que la familia ya tiene.
+
+## Licencia
+
+Etxekoak es software libre: puedes usarlo, estudiarlo, modificarlo y compartirlo bajo los términos de la [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0).
