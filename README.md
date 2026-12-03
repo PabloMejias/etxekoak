@@ -27,7 +27,7 @@ Etxekoak une en un solo chat familiar a los adultos (iPhone o Android), a los hi
 - Un **Nokia** no necesita app: el niño recibe los mensajes como SMS (`[Casa] Mamá: ¿a qué hora llegas?`) y responde normalmente; Etxekoak coloca cada respuesta en el chat correcto.
 - El **móvil protegido** es un Android antiguo bloqueado para que el niño solo pueda hablar con su familia: chat, llamadas a contactos aprobados, SOS y cámara.
 - Todo el tráfico va **cifrado con la clave de la familia**. Fuera de casa pasa por un servidor que solo reenvía mensajes que no puede leer.
-- **La excepción, dicha claro:** el último tramo hasta un Nokia o un familiar sin app va por SMS, y ahí La Base convierte el mensaje a texto. La app marca en cada chat quién lo recibe por SMS.
+- **La excepción, dicha claro:** el último tramo hasta un Nokia o un familiar sin app va por SMS, y ahí La Base convierte el mensaje a texto. La app **marcará** en cada chat quién lo recibe por SMS; todavía no está implementado (ver el [principio 7 del plan](PLAN_MAESTRO.md)).
 
 ## Las tres apps
 
@@ -111,7 +111,7 @@ tools/publisher/setup.sh --check   # solo comprueba
 ## Principios
 
 - **Gratis para las familias:** sin anuncios, sin pagos dentro de la app, sin analítica de terceros ni enlaces de afiliado.
-- **Privacidad:** los mensajes viven en La Base de cada casa y viajan cifrados de extremo a extremo, salvo el tramo final por SMS hasta un Nokia, que la app señala en cada chat.
+- **Privacidad:** los mensajes viven en La Base de cada casa y viajan cifrados de extremo a extremo, salvo el tramo final por SMS hasta un Nokia, que la app señalará en cada chat (pendiente).
 - **Software libre (AGPL-3.0):** cualquiera puede usarlo, estudiarlo, mejorarlo y montar su propio servidor; quien lo ofrezca como servicio comparte sus cambios.
 - **Nada técnico para la familia:** si un adulto tiene que entender algo técnico para que funcione, es un fallo de diseño.
 - **Reutilizar:** La Base y el móvil protegido son Android antiguos que la familia ya tiene.

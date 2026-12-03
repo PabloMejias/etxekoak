@@ -362,7 +362,7 @@ class _ParentChatScreenState extends State<ParentChatScreen> with SingleTickerPr
               ),
               const SizedBox(height: 8),
               const Text(
-                'Sembrá datos de prueba en la pestaña nativa o realiza la configuración de Mesa Redonda.',
+                'Todavía no hay mensajes. Empareja este móvil con La Base para empezar.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.grey),
               ),

@@ -22,7 +22,9 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
-    <!-- Permisos de Bluetooth Clásico y BLE para Dumbphones y Asistente Mesa Redonda -->
+    <!-- Permisos de Bluetooth Clásico y BLE: solo los usa el código de aprovisionamiento por
+         Bluetooth, que ya no se llama desde ninguna pantalla y está pendiente de eliminar
+         (PLAN_MAESTRO.md, sección 7.1). Al quitarlo, se van también estos permisos. -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />

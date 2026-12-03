@@ -72,8 +72,6 @@
 	<array>
 		<string>_familymesh._tcp</string>
 	</array>
-	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Etxekoak usa Bluetooth en la Mesa Redonda para configurar los teléfonos de la familia.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Etxekoak usa la cámara para escanear el código QR del Home Hub y emparejar este móvil.</string>
 </dict>
