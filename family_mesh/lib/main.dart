@@ -36,7 +36,7 @@ class FamilyMeshApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'FamilyMesh',
+      title: 'Etxekoak',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -523,7 +523,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           children: [
             Icon(Icons.hub_rounded, color: Colors.blueAccent),
             SizedBox(width: 10),
-            Text('FamilyMesh — Red P2P y uSMS'),
+            Text('Etxekoak — Red P2P y uSMS'),
           ],
         ),
         actions: [

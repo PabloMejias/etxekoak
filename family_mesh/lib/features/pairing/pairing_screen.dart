@@ -55,7 +55,7 @@ class _PairingScreenState extends State<PairingScreen> {
       _busy = false;
       _status = _runtime.identity.isPaired
           ? 'Código guardado, pero el Hub no responde: ${_runtime.p2pClient.lastError ?? "¿estás en el Wi-Fi de casa?"}'
-          : 'El código no es un QR válido de FamilyMesh.';
+          : 'El código no es un QR válido de Etxekoak.';
     });
   }
 

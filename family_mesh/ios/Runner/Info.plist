@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Family Mesh</string>
+	<string>Etxekoak</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -67,14 +67,14 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>FamilyMesh se conecta al Home Hub de tu casa por el Wi-Fi para sincronizar los mensajes de la familia.</string>
+	<string>Etxekoak se conecta al Home Hub de tu casa por el Wi-Fi para sincronizar los mensajes de la familia.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_familymesh._tcp</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>FamilyMesh usa Bluetooth en la Mesa Redonda para configurar los teléfonos de la familia.</string>
+	<string>Etxekoak usa Bluetooth en la Mesa Redonda para configurar los teléfonos de la familia.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>FamilyMesh usa la cámara para escanear el código QR del Home Hub y emparejar este móvil.</string>
+	<string>Etxekoak usa la cámara para escanear el código QR del Home Hub y emparejar este móvil.</string>
 </dict>
 </plist>

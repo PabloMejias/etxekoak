@@ -148,7 +148,7 @@ class HubForegroundService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "FamilyMesh Home Hub",
+                "Etxekoak Home Hub",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
                 description = "Mantiene activo el servidor central y la pasarela SMS 24/7"
@@ -173,7 +173,7 @@ class HubForegroundService : Service() {
         val iconRes = applicationInfo.icon.takeIf { it != 0 } ?: android.R.drawable.ic_dialog_info
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("FamilyMesh Hub Activo")
+            .setContentTitle("Etxekoak Hub Activo")
             .setContentText("Coordinador de mensajes y pasarela SMS en segundo plano")
             .setSmallIcon(iconRes)
             .setOngoing(true)

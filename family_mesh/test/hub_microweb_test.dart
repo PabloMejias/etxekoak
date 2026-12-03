@@ -85,7 +85,7 @@ void main() {
       final res = await http.get(Uri.parse('http://127.0.0.1:$testPort/?${auth()}'));
       expect(res.statusCode, 200);
       expect(res.headers['content-type'], contains('text/html'));
-      expect(res.body, contains('FamilyMesh Home Hub'));
+      expect(res.body, contains('Etxekoak Home Hub'));
       expect(res.body, contains('accesskey="1"'));
       expect(res.body, contains('accesskey="2"'));
       expect(res.body, contains('accesskey="3"'));

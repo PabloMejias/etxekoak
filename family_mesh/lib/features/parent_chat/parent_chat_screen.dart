@@ -300,7 +300,7 @@ class _ParentChatScreenState extends State<ParentChatScreen> with SingleTickerPr
         title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('FamilyMesh Chat', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            Text('Etxekoak Chat', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
             Text('Modo Padres • Supervisión Activa', style: TextStyle(fontSize: 12, color: Colors.white70)),
           ],
         ),

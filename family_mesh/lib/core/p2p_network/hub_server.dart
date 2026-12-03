@@ -336,10 +336,10 @@ class HubServer {
 <html>
 <head>
   <meta charset="utf-8">
-  <title>FamilyMesh Portal Micro-Web</title>
+  <title>Etxekoak Portal Micro-Web</title>
 </head>
 <body style="background:#000;color:#0f0;font-family:monospace;padding:16px;max-width:480px;">
-  <h2>FamilyMesh Home Hub</h2>
+  <h2>Etxekoak Home Hub</h2>
   <p>Hola, ${SecurityService.sanitizeHtml(node.name)}</p>
   <p>Estado: ACTIVO | Dispositivos Conectados: ${_peers.length}</p>
   <hr style="border:1px dashed #0f0;">
@@ -348,7 +348,7 @@ class HubServer {
   <p><a href="/?$auth" accesskey="2" style="color:#0f0;font-size:16px;">[2] Actualizar Estado</a></p>
   <p><a href="/sos?$auth" accesskey="3" style="color:#f33;font-size:16px;font-weight:bold;">[3] Enviar Alerta SOS</a></p>
   <hr style="border:1px dashed #0f0;">
-  <small>FamilyMesh HTML 2.0 - Compatible con KaiOS, Opera Mini y WAP</small>
+  <small>Etxekoak HTML 2.0 - Compatible con KaiOS, Opera Mini y WAP</small>
 </body>
 </html>
 ''');
@@ -390,7 +390,7 @@ class HubServer {
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Chat Familiar - FamilyMesh</title>
+  <title>Chat Familiar - Etxekoak</title>
 </head>
 <body style="background:#000;color:#0f0;font-family:monospace;padding:12px;max-width:480px;">
   <h3>--- CHAT FAMILIAR ---</h3>
@@ -877,7 +877,7 @@ class HubServer {
       ));
     }
 
-    final smsText = UsmsCodec.sanitizeToGsm7('SOS FamilyMesh: $senderName necesita ayuda. $text');
+    final smsText = UsmsCodec.sanitizeToGsm7('SOS Etxekoak: $senderName necesita ayuda. $text');
     final nodes = await _dbService.getAllNodes();
     for (final parent in nodes.where((n) => n.role == NodeRole.parent && n.isApproved && n.phone.isNotEmpty)) {
       if (parent.id == senderNodeId) continue;
